@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MiterMix • Scrappy quilt binding planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#203d37;background:#f7f4eb;font:16px/1.48 system-ui,sans-serif}main,header{max-width:1090px;margin:auto;padding:20px}header,.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px dashed #b3baab}b.brand{font:bold 29px Georgia;letter-spacing:-1px}i{display:inline-block;width:29px;height:29px;vertical-align:-4px;background:conic-gradient(from 45deg,#cc5234 25%,#edb859 0 50%,#327865 0 75%,#242f47 0);margin-right:9px;transform:rotate(45deg) scale(.8)}h1,h2,p{margin:0 0 10px}h1{font:clamp(32px,4vw,50px)/1.1 Georgia;letter-spacing:-1px}h2{font: bold 24px Georgia}p,small,details{color:#4e6056}small,summary,label,button{font-size:14px;font-weight:650}button,input,textarea{border:1px solid #b4bfb1;border-radius:10px;background:white;color:inherit;padding:11px;font-family:inherit}button,summary{cursor:pointer}button:hover{border-color:#36735e}button:focus-visible,input:focus,textarea:focus,summary:focus{outline:3px solid #e78a34}input,textarea{width:100%;font-size:17px;margin:4px 0 12px}textarea{resize:vertical;display:block}section{background:#fffef9;border:1px solid #deddd2;border-radius:22px;padding:22px;min-width:0}.grid{display:grid;grid-template-columns:36% 1fr;gap:18px;margin:24px 0;align-items:start}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}summary{margin:12px 0}details{font-size:14px}#board{display:block;width:100%;max-height:375px;background:#f0f2e9;border-radius:15px;margin:10px auto}#tabs{display:flex;background:#e7ebe1;border-radius:12px;padding:4px}#tabs button{flex:1;background:transparent;border:none}#tabs [aria-pressed=true],.primary{background:#1c5348;color:white}.primary{width:100%;font-size:16px;margin-top:12px}#notice{border-radius:10px;padding:10px 13px;background:#dff2db;margin:10px 0;font-weight:bold}#notice.warn,#error{color:#8d301b;background:#ffe5d6}#error:not(:empty){padding:18px;border-radius:12px}#stats{font-size:14px}#seq{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}#seq b{padding:6px 12px;border-radius:8px;color:white}table{width:100%;font-size:15px;border-collapse:collapse;margin:14px 0}td,th{text-align:left;border-bottom:1px solid #deddd2;padding:9px 4px}th{font-size:13px}footer{margin:20px 0;color:#586960;font-size:14px}.bad{color:#ab3521;font-weight:bold}
+@media(max-width:750px){.grid{grid-template-columns:1fr}main,header{padding:13px}section{padding:14px}h1{font-size:34px}td,th{font-size:13px}#map{scroll-margin:10px}#board{max-height:310px}}
+@media print{body{background:white}button,#tabs,form,footer,header div,main>p,h1{display:none!important}.grid{display:block;margin:0}section{padding:5px;border:none}#board{height:230px}td,th{padding:2px}table{font-size:12px}*{print-color-adjust:exact}tr{break-inside:avoid}}
+</style>
+<header><b class="brand"><i></i>MiterMix</b><div><button id="sample">Load sample</button> <button id="print">Print plan</button></div></header>
+<main><h1>Keep seams off quilt corners.</h1><p>Plan the order of uneven binding strips before joining them. All measurements in inches.</p>
+<div class="grid">
+<form id="form"><section><h2>Your quilt</h2>
+<div class="pair"><label>Width<input name="width" inputmode="decimal" value="30"></label><label>Height<input name="height" inputmode="decimal" value="40"></label></div>
+<label>Closing seam from top left<input name="start" inputmode="decimal" value="15"></label>
+<div class="pair"><label>Corner buffer<input name="gap" inputmode="decimal" value="3"></label><label>Loss per join<input name="loss" inputmode="decimal" value="2.5"></label></div>
+<label>Raw strip lengths · A, B, C…<textarea name="strips" rows="2">17.5, 42.5, 32.5, 42.5, 27.5</textarea></label>
+<small>2–16 pieces, separated by commas or spaces. Use decimals in ⅛″ steps.</small>
+<details><summary>How to measure</summary>Use one strip width throughout. For 45° joins, allow one unfolded strip width per join, including closure. For straight joins, allow twice the seam allowance. Measure along the center of each strip. Pick a closure with room for your tails. Set the buffer wider than the space needed for your fold and seam bulk. Rotate the quilt to close on another side.</details>
+<button class="primary">Find best order →</button></section></form>
+<section id="map"><div id="error" role="alert"></div><div id="view">
+<div id="tabs"><button id="original">As listed</button><button id="better">Best order</button></div>
+<div aria-live="polite" id="notice"></div><div id="stats"></div>
+<svg id="board" viewBox="0 0 360 288" role="img" aria-label="Clockwise quilt map. Circles mark join centers. Crosses show joins inside the corner buffer."></svg>
+<small>○ Join center &nbsp; × Too close &nbsp; ◆ Closing seam</small>
+<div id="seq"></div>
+</div></section></div>
+<section id="sheet"><div class="flex"><h2 id="heading"></h2><button id="save">Save CSV ↓</button></div><p id="summary"></p>
+<table><thead><tr><th>Strip</th><th>Raw</th><th>Span</th><th>Start on edge</th><th>Corner gap</th></tr></thead><tbody></tbody></table>
+<p id="finish"></p><small>Fit around the quilt before cutting. This flat perimeter estimate leaves out stretch, miter take-up and working tails. Keep the excess until the final join.</small></section>
+<footer>Local calculations only · Refresh resets the example. Print or export before leaving.</footer>
+</main><script src="plan.js"></script><script src="ui.js"></script></html>
